@@ -480,12 +480,12 @@ var MEDALS = ['🥇','🥈','🥉','4°','5°'];
 var ROW_CLASS = ['gold','silver','bronze','',''];
 
 function renderRanking() {
-  var sorted = RANKING.slice().sort(function(a,b){ return b.pts - a.pts; });
+  var sorted = RANKING.slice().sort(function(a,b){ return b.puntos - a.puntos; });
   document.getElementById('rankingList').innerHTML = sorted.map(function(r, i) {
     return '<div class="ranking-row ' + ROW_CLASS[i] + '">'
       + '<div class="rank-pos">' + MEDALS[i] + '</div>'
       + '<div class="rank-name">' + r.curso + '</div>'
-      + '<div class="rank-pts">' + r.pts + ' pts</div>'
+      + '<div class="rank-puntos">' + r.puntos + ' pts</div>'
       + '</div>';
   }).join('');
 }
